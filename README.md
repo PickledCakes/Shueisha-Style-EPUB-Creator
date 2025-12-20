@@ -1,5 +1,5 @@
 # Shueisha-Style-EPUB-Creator
-Command line EPUB creator compatible with EPUB readers
+Command line EPUB creator compatible with Komga/Thorium Reader, and e-ink readers such as Kindle and Kobo.
 
 #How to use
 1. Ensure files are either PNG, JPG, or JPEG. JPEG files will be renamed and processed as JPG. Do not mix PNG and JPG files.
