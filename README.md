@@ -48,6 +48,7 @@ Rules:
 - Do not mix PNG and JPG/JPEG in the same folder
 - Non-image files are not allowed
 - Image filenames must be zero-padded numbers
+- Only 25 folders at a time (Windows file pathing character limits)
 
 Correct examples:
 0001.jpg
