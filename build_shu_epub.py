@@ -382,6 +382,7 @@ def write_opf_epub3(opf_path: Path, book_title: str, direction: str,
             "id": f"t{i:04d}",
             "href": wrapper_href,
             "media-type": "application/xhtml+xml",
+            "properties": "svg",
         })
         ET.SubElement(spine, "itemref", {"idref": f"t{i:04d}", "linear": "yes"})
 
@@ -397,21 +398,20 @@ def write_opf_epub3(opf_path: Path, book_title: str, direction: str,
 
 def append_image_items_to_opf(opf_path: Path, imgs, image_media_type: str):
     # Re-open OPF and add image items (keeps code simple/robust)
+    OPF_NS = "http://www.idpf.org/2007/opf"
+    NS_ITEM = f"{{{OPF_NS}}}item"
+    NS_MANIFEST = f"{{{OPF_NS}}}manifest"
+    
     tree = ET.parse(opf_path)
     root = tree.getroot()
 
     # find manifest
-    manifest = None
-    for child in root:
-        if child.tag.endswith("manifest"):
-            manifest = child
-            break
+    manifest = root.find(NS_MANIFEST)
     if manifest is None:
         raise RuntimeError("OPF manifest not found")
 
-    # add image items
     for idx, img in enumerate(imgs, start=1):
-        item = ET.SubElement(manifest, "item", {
+        ET.SubElement(manifest, NS_ITEM, {
             "id": f"image{idx:04d}",
             "href": posix_join(IMAGES_DIR, img.name),
             "media-type": image_media_type,
