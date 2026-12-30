@@ -1,5 +1,5 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal DisableDelayedExpansion
 cd /d "%~dp0"
 
 REM Default reading direction for manga
@@ -26,8 +26,8 @@ if "%~1"=="" (
 
 for %%D in (%*) do (
   echo.
-  echo === Building: %%~nxD ===
-  %PY_CMD% "build_shu_epub.py" --direction %DIRECTION% "%%~fD"
+  echo === Building: "%%~nxD" ===
+  %PY_CMD% "build_shu_epub.py" --direction "%DIRECTION%" "%%~fD"
 )
 
 echo.

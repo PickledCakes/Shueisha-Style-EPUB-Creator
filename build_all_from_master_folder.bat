@@ -1,5 +1,5 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal DisableDelayedExpansion
 cd /d "%~dp0"
 
 REM Default reading direction for manga (rtl or ltr)
@@ -49,7 +49,7 @@ if not "%DIRIN%"=="" set "DIRECTION=%DIRIN%"
 
 echo.
 echo Master folder: "%MASTER%"
-echo Direction: %DIRECTION%
+echo Direction: "%DIRECTION%"
 echo.
 
 REM Loop through each immediate subfolder of MASTER
@@ -57,8 +57,8 @@ for /d %%D in ("%MASTER%\*") do (
   REM Skip common output folders if they exist inside MASTER
   if /i not "%%~nxD"=="Output" if /i not "%%~nxD"=="DUPLICATES" (
     echo.
-    echo === Building: %%~nxD ===
-    %PY_CMD% "build_shu_epub.py" --direction %DIRECTION% "%%~fD"
+    echo === Building: "%%~nxD" ===
+    %PY_CMD% "build_shu_epub.py" --direction "%DIRECTION%" "%%~fD"
   )
 )
 
